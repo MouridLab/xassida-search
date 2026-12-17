@@ -21,6 +21,19 @@ export type EntreeXassida = {
   recherche: string;
 };
 
+/** Ce qui est déjà synchronisé, pour l'accueil. */
+export type Chiffres = { vers: number; mots: number; secondes: number; kourels: number };
+
+export async function chiffresDuChant(): Promise<Chiffres> {
+  const calages = await listerCalages();
+  return {
+    vers: calages.reduce((n, c) => n + c.vers, 0),
+    mots: calages.reduce((n, c) => n + c.mots, 0),
+    secondes: calages.reduce((n, c) => n + c.duree, 0),
+    kourels: new Set(calages.map((c) => c.kourel)).size,
+  };
+}
+
 export async function listeDesXassidas(): Promise<EntreeXassida[]> {
   const [{ works, stats }, calages] = await Promise.all([getCatalog(), listerCalages()]);
   const parOeuvre = new Map(calages.filter((c) => c.oeuvre).map((c) => [c.oeuvre!, c]));

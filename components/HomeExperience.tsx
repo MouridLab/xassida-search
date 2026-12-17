@@ -11,10 +11,10 @@ import {
   readLatestReadingProgress,
   type ReadingProgress,
 } from "@/lib/reading-progress";
-import type { EntreeXassida } from "@/lib/xassidas";
+import type { Chiffres, EntreeXassida } from "@/lib/xassidas";
 import styles from "./accueil.module.css";
 
-export function HomeExperience({ xassidas }: { xassidas: EntreeXassida[] }) {
+export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida[]; chiffres: Chiffres }) {
   const router = useRouter();
   const [requete, setRequete] = useState("");
   const [aEcouter, setAEcouter] = useState(false);
@@ -54,13 +54,16 @@ export function HomeExperience({ xassidas }: { xassidas: EntreeXassida[] }) {
       <section className={styles.hero}>
         <div className={`${styles.cadre} ${styles.heroIn}`}>
           <div>
-            <p className={styles.surtitre}>Lire · Écouter · Comprendre</p>
+            <p className={styles.surtitre}>Pas une vidéo de paroles</p>
             <h1>
-              Le texte s’éclaire
+              Chaque mot s’éclaire
               <br />
-              au rythme du <em>chant</em>.
+              quand le kourel le <em>chante</em>.
             </h1>
-            <p className={styles.chapeau}>Les xassidas de Cheikh Ahmadou Bamba, sur la page d’origine, vers par vers avec un kourel.</p>
+            <p className={styles.chapeau}>
+              Les xassidas de Cheikh Ahmadou Bamba sur leur page d’origine, synchronisées mot par mot avec la voix d’un
+              kourel, et toujours avec leurs sources.
+            </p>
             <form className={styles.cherche} onSubmit={chercher} role="search">
               <Search size={18} aria-hidden />
               <input
@@ -74,6 +77,62 @@ export function HomeExperience({ xassidas }: { xassidas: EntreeXassida[] }) {
             </form>
           </div>
           <Basmala />
+        </div>
+      </section>
+
+      <section className={styles.difference} aria-labelledby="difference">
+        <div className={styles.cadre}>
+          <h2 id="difference" className="folio-label">
+            Ce qui change ici
+          </h2>
+          <div className={styles.trois}>
+            <div className={styles.point}>
+              <span className={`${styles.visuel} ${styles.vPage}`} aria-hidden>
+                <i style={{ width: "72%" }} />
+                <i style={{ width: "92%" }} />
+                <i style={{ width: "84%" }} />
+                <i style={{ width: "60%" }} />
+              </span>
+              <h3>La page d’origine</h3>
+              <p>Le texte tel qu’il est imprimé dans l’édition : ni recopié, ni retapé, ni mis en forme par une vidéo.</p>
+            </div>
+            <div className={styles.point}>
+              <span className={`${styles.visuel} ${styles.vVoix}`} aria-hidden>
+                <i />
+                <i className={styles.enCours} />
+                <i />
+              </span>
+              <h3>Mot par mot, sur la voix</h3>
+              <p>Chaque vers est calé sur l’enregistrement du kourel : le mot s’éclaire au moment où il est chanté.</p>
+            </div>
+            <div className={styles.point}>
+              <span className={`${styles.visuel} ${styles.vSource}`} aria-hidden>
+                <b>Édition</b>
+                <b>Kourel</b>
+                <b>Relecture</b>
+              </span>
+              <h3>Rien sans source</h3>
+              <p>L’édition et le kourel sont cités, et chaque page dit si un connaisseur l’a relue, ou pas encore.</p>
+            </div>
+          </div>
+          <dl className={styles.chiffres}>
+            <div>
+              <dt>vers synchronisés</dt>
+              <dd>{chiffres.vers.toLocaleString("fr-FR")}</dd>
+            </div>
+            <div>
+              <dt>mots, chacun sur la voix</dt>
+              <dd>{chiffres.mots.toLocaleString("fr-FR")}</dd>
+            </div>
+            <div>
+              <dt>de chant</dt>
+              <dd>{dureeLisible(chiffres.secondes)}</dd>
+            </div>
+            <div>
+              <dt>kourels</dt>
+              <dd>{chiffres.kourels}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -145,6 +204,11 @@ export function HomeExperience({ xassidas }: { xassidas: EntreeXassida[] }) {
       </div>
     </main>
   );
+}
+
+function dureeLisible(secondes: number) {
+  const m = Math.round(secondes / 60);
+  return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`;
 }
 
 const BASMALA = ["بِسْمِ", "ٱللَّهِ", "ٱلرَّحْمَٰنِ", "ٱلرَّحِيمِ"];

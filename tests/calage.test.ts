@@ -104,3 +104,11 @@ describe("calage", () => {
     expect(formatDuree(3725)).toBe("1:02:05");
   });
 });
+
+describe("mots chantés", () => {
+  it("compte chaque ligne chantée une fois", async () => {
+    const { motsChantes } = await import("../lib/calage");
+    // Vers 1 (4 mots) chanté deux fois, vers 2 (2 mots) une fois.
+    expect(motsChantes(calage)).toBe(6);
+  });
+});

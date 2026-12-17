@@ -51,6 +51,8 @@ export type ResumeCalage = {
   kourel: string;
   vers: number;
   duree: number;
+  /** Mots chantés, chacun synchronisé sur l'enregistrement. */
+  mots: number;
 };
 
 export function resumer(c: Calage): ResumeCalage {
@@ -62,7 +64,22 @@ export function resumer(c: Calage): ResumeCalage {
     kourel: c.kourel,
     vers: c.verseCount,
     duree: c.audio.duration,
+    mots: motsChantes(c),
   };
+}
+
+/** Nombre de mots des lignes chantées (chaque ligne comptée une fois, même reprise). */
+export function motsChantes(c: Calage) {
+  const vues = new Set<string>();
+  let n = 0;
+  for (const r of c.cues) {
+    const cle = `${r.page}:${r.row}`;
+    const page = c.pages[r.page];
+    if (r.page < 0 || !page?.rows[r.row] || vues.has(cle)) continue;
+    vues.add(cle);
+    n += nombreDeMots(page.rows[r.row], page);
+  }
+  return n;
 }
 
 /** Lignes imprimées d'un rang (un vers peut s'étendre sur plusieurs lignes). */
