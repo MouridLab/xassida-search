@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { isConfigured, publicServerClient } from "@/lib/supabase";
 import { ReaderView } from "@/components/ReaderView";
 import { normalizeSearch } from "@/lib/normalize";
+import { calageDeLOeuvre } from "@/lib/calages-serveur";
+import { BandeauEcoute } from "@/components/lecteur/BandeauEcoute";
 export default async function WorkPage({
   params,
   searchParams,
@@ -100,8 +102,12 @@ export default async function WorkPage({
     ...edition,
     url: `/api/edition-media/${edition.id}`,
   }));
+  const calage = await calageDeLOeuvre(slug);
   return (
-    <ReaderView work={resolved} chunks={chunks || []} editions={resolvedEditions} related={resolvedRelated} relatedMode={hasRelevantRelated ? "related" : "discover"} initialTab={tab} initialPassageId={passage} />
+    <>
+      {calage && <BandeauEcoute calage={calage} />}
+      <ReaderView work={resolved} chunks={chunks || []} editions={resolvedEditions} related={resolvedRelated} relatedMode={hasRelevantRelated ? "related" : "discover"} initialTab={tab} initialPassageId={passage} />
+    </>
   );
 }
 
