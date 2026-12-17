@@ -11,6 +11,7 @@ export default {
         ink: "rgb(var(--ink) / <alpha-value>)",
         muted: "rgb(var(--muted) / <alpha-value>)",
         line: "rgb(var(--line) / <alpha-value>)",
+        soft: "rgb(var(--soft) / <alpha-value>)",
         brand: "rgb(var(--brand) / <alpha-value>)",
         success: "rgb(var(--success) / <alpha-value>)",
         gold: "rgb(var(--gold) / <alpha-value>)",

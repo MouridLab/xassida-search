@@ -3,32 +3,34 @@
 @tailwind utilities;
 
 :root {
-  --canvas: 244 238 223;
-  --surface: 251 248 239;
-  --elevated: 255 252 244;
-  --ink: 41 39 31;
-  --muted: 102 88 68;
-  --line: 216 200 166;
-  --brand: 22 77 58;
-  --brand-hover: 14 61 45;
+  --canvas: 255 255 255;
+  --surface: 255 255 255;
+  --elevated: 255 255 255;
+  --soft: 246 245 241;
+  --ink: 22 24 26;
+  --muted: 107 111 114;
+  --line: 231 229 223;
+  --brand: 15 81 50;
+  --brand-hover: 10 62 38;
   --success: 38 128 82;
-  --gold: 169 133 61;
-  --sand: 216 200 166;
+  --gold: 184 145 63;
+  --sand: 231 229 223;
   --destructive: 177 53 53;
   color-scheme: light;
 }
 .dark {
-  --canvas: 18 25 21;
-  --surface: 25 34 29;
-  --elevated: 31 42 35;
-  --ink: 244 241 230;
-  --muted: 174 180 164;
-  --line: 62 72 62;
-  --brand: 92 177 135;
-  --brand-hover: 116 198 155;
+  --canvas: 17 19 20;
+  --surface: 17 19 20;
+  --elevated: 26 29 30;
+  --soft: 26 29 30;
+  --ink: 236 236 232;
+  --muted: 160 164 166;
+  --line: 48 52 54;
+  --brand: 108 190 145;
+  --brand-hover: 130 206 164;
   --success: 91 184 126;
   --gold: 211 174 94;
-  --sand: 87 78 57;
+  --sand: 48 52 54;
   --destructive: 236 112 112;
   color-scheme: dark;
 }
@@ -41,20 +43,6 @@ body {
   color: rgb(var(--ink));
   font-family: Inter, sans-serif;
   -webkit-font-smoothing: antialiased;
-}
-body::before {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgb(102 88 68 / 0.018) 0,
-    rgb(102 88 68 / 0.018) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-  content: "";
-  pointer-events: none;
 }
 * {
   box-sizing: border-box;
