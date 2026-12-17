@@ -17,7 +17,6 @@ import styles from "./accueil.module.css";
 export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida[]; chiffres: Chiffres }) {
   const router = useRouter();
   const [requete, setRequete] = useState("");
-  const [aEcouter, setAEcouter] = useState(false);
   const [lecture, setLecture] = useState<ReadingProgress | null>(null);
   const [ecoute, setEcoute] = useState<DerniereEcoute | null>(null);
 
@@ -30,9 +29,11 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
   const visibles = useMemo(() => {
     const q = normalizeSearch(requete.trim());
     return xassidas.filter(
-      (x) => (!aEcouter || x.ecoute !== null || x.contenu === "Audio") && (!q || x.recherche.includes(q)),
+      (x) => !q || x.recherche.includes(q),
     );
-  }, [xassidas, requete, aEcouter]);
+  }, [xassidas, requete]);
+  const aEcouterVisibles = visibles.filter((x) => x.ecoute !== null);
+  const sommaire = visibles.filter((x) => x.ecoute === null);
 
   // Le bouton cherche aussi dans les textes, au-delà des titres.
   function chercher(e: FormEvent) {
@@ -47,7 +48,6 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
       : lecture
         ? { href: `/khassidas/${lecture.slug}`, titre: lecture.title, detail: lecture.page ? `page ${lecture.page}` : null }
         : null;
-  const nbEcoute = xassidas.filter((x) => x.ecoute !== null).length;
 
   return (
     <main className={styles.accueil}>
@@ -150,49 +150,62 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
           </Link>
         )}
 
-        <div className={styles.teteListe}>
-          <div>
-            <span className="folio-label">Sommaire · {xassidas.length} xassidas</span>
-            <h2>{aEcouter ? `${nbEcoute} xassidas à écouter` : "Les xassidas"}</h2>
-          </div>
-          <div className={styles.filtres} role="group" aria-label="Filtrer">
-            <button aria-pressed={!aEcouter} onClick={() => setAEcouter(false)}>
-              Toutes
-            </button>
-            <button aria-pressed={aEcouter} onClick={() => setAEcouter(true)}>
-              À écouter
-            </button>
-          </div>
-        </div>
+        {aEcouterVisibles.length > 0 && (
+          <section aria-labelledby="a-ecouter">
+            <div className={styles.teteListe}>
+              <div>
+                <span className="folio-label">Lire et écouter</span>
+                <h2 id="a-ecouter">À écouter, mot par mot</h2>
+              </div>
+            </div>
+            <ul className={styles.cartes}>
+              {aEcouterVisibles.map((x) => (
+                <li key={x.slug}>
+                  <Link href={`/khassidas/${x.slug}#ecouter`} className={styles.carte}>
+                    <span dir="rtl" className={styles.carteAr}>
+                      {x.titreArabe ?? x.titre}
+                    </span>
+                    <b>{x.titre}</b>
+                    <small>{x.detail}</small>
+                    <span className={styles.carteBas}>
+                      <span className={styles.rondEcoute}>
+                        <Play size={12} fill="currentColor" aria-hidden />
+                      </span>
+                      {Math.max(1, Math.round((x.ecoute ?? 0) / 60))} min
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-        <ul className={styles.liste}>
-          {visibles.map((x, i) => (
-            <li key={x.slug}>
-              <Link href={`/khassidas/${x.slug}${x.ecoute !== null ? "#ecouter" : ""}`}>
-                <span className={styles.numero}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={styles.t}>
-                  <b>{x.titre}</b>
-                  {x.titreArabe && (
-                    <span dir="rtl" className={styles.ar}>
-                      {x.titreArabe}
-                    </span>
-                  )}
-                  {x.detail && <small>{x.detail}</small>}
-                </span>
-                <span className={styles.etat}>
-                  {x.ecoute !== null ? (
-                    <span className={styles.ecoute}>
-                      <Play size={11} fill="currentColor" aria-hidden />
-                      Écouter · {Math.max(1, Math.round(x.ecoute / 60))} min
-                    </span>
-                  ) : (
-                    x.contenu
-                  )}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {sommaire.length > 0 && (
+          <section aria-labelledby="sommaire">
+            <div className={styles.teteListe}>
+              <div>
+                <span className="folio-label">Sommaire · {xassidas.length} xassidas</span>
+                <h2 id="sommaire">Toutes les xassidas</h2>
+              </div>
+            </div>
+            <ol className={styles.sommaire}>
+              {sommaire.map((x, i) => (
+                <li key={x.slug}>
+                  <Link href={`/khassidas/${x.slug}`}>
+                    <span className={styles.numero}>{String(i + 1).padStart(2, "0")}</span>
+                    <b>{x.titre}</b>
+                    <span className={styles.points} aria-hidden />
+                    {x.titreArabe && (
+                      <span dir="rtl" className={styles.ar}>
+                        {x.titreArabe}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
         {!visibles.length && (
           <p className={styles.rien}>
             Aucun titre ne correspond.{" "}
