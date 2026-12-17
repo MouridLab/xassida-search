@@ -207,14 +207,27 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
         )}
 
         {chiffres.voix.length > 0 && (
-          <div className={styles.voix}>
-            <span className="folio-label">Les voix que vous entendez</span>
+          <section className={styles.voix} aria-labelledby="voix">
+            <h2 id="voix">Les voix que vous entendez</h2>
             <ul>
               {chiffres.voix.map((v) => (
-                <li key={v}>{v}</li>
+                <li key={v.nom}>
+                  <span className={styles.medaillon} aria-hidden>
+                    {v.initiales}
+                  </span>
+                  <span className={styles.nomKourel}>{v.nom}</span>
+                  <span className={styles.chante}>
+                    {v.xassidas.map((x, i) => (
+                      <span key={x.href}>
+                        {i > 0 && " · "}
+                        <Link href={x.href}>{x.titre}</Link>
+                      </span>
+                    ))}
+                  </span>
+                </li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
 
         <p className={styles.toutes}>

@@ -22,7 +22,22 @@ export type EntreeXassida = {
 };
 
 /** Ce qui est déjà synchronisé, pour l'accueil. */
-export type Chiffres = { vers: number; mots: number; secondes: number; kourels: number; voix: string[] };
+/** Un kourel dont on entend la voix, et ce qu'il chante ici. */
+export type Voix = { nom: string; initiales: string; xassidas: { titre: string; href: string }[] };
+
+export type Chiffres = { vers: number; mots: number; secondes: number; kourels: number; voix: Voix[] };
+
+/** « Kourel 1 HT Rufisque » → « Kourel », « 1 HT Rufisque » ; initiales « HR ». */
+export function partiesDuKourel(nom: string): { reste: string; initiales: string } {
+  const reste = nom.replace(/^\s*(kourel|kurel)\s*/i, "").trim() || nom;
+  const mots = reste.split(/[\s,\-–]+/).filter((m) => /^\p{Lu}/u.test(m));
+  const initiales = (mots.length ? mots : [reste])
+    .slice(0, 2)
+    .map((m) => m.normalize("NFD").replace(/\p{M}/gu, "")[0])
+    .join("")
+    .toUpperCase();
+  return { reste, initiales };
+}
 
 export async function chiffresDuChant(): Promise<Chiffres> {
   const calages = await listerCalages();
@@ -31,7 +46,15 @@ export async function chiffresDuChant(): Promise<Chiffres> {
     mots: calages.reduce((n, c) => n + c.mots, 0),
     secondes: calages.reduce((n, c) => n + c.duree, 0),
     kourels: new Set(calages.map((c) => c.kourel)).size,
-    voix: [...new Set(calages.map((c) => c.kourel))].sort((a, b) => a.localeCompare(b, "fr")),
+    voix: [...new Set(calages.map((c) => c.kourel))]
+      .sort((a, b) => a.localeCompare(b, "fr"))
+      .map((nom) => ({
+        nom,
+        initiales: partiesDuKourel(nom).initiales,
+        xassidas: calages
+          .filter((c) => c.kourel === nom)
+          .map((c) => ({ titre: c.titre, href: `/khassidas/${c.oeuvre ?? c.slug}` })),
+      })),
   };
 }
 
