@@ -8,11 +8,9 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Headphones,
   Link2,
   Moon,
   Pause,
@@ -36,11 +34,28 @@ import { enregistrerDerniereEcoute } from "@/lib/derniere-ecoute";
 import { Feuille } from "./Feuille";
 import styles from "./lecteur.module.css";
 
-type Mode = "lire" | "ecouter" | "veillee";
+export type ModeLecteur = "lire" | "ecouter" | "veillee";
+type Mode = ModeLecteur;
 const VITESSES = [1, 0.75, 1.25];
 const LARGEURS = [480, 560, 640, 720, 800, 880, 960];
 
-export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: string; title: string } | null }) {
+/**
+ * Le mode est choisi par la page (ses onglets). `masque` : la page montre autre chose (« Comprendre ») ;
+ * le son continue et la barre d'écoute reste visible s'il joue. `debut` : instant de départ (lien #t=).
+ */
+export function Lecteur({
+  calage,
+  mode,
+  onMode,
+  masque = false,
+  debut = null,
+}: {
+  calage: Calage;
+  mode: Mode;
+  onMode: (m: Mode) => void;
+  masque?: boolean;
+  debut?: number | null;
+}) {
   const { slug, cues, pages } = calage;
   const duree = calage.audio.duration;
   const numeros = useMemo(() => numerosDesVers(calage), [calage]);
@@ -52,7 +67,6 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
   );
   const premierePage = Math.max(0, cues.find((c) => c.page >= 0)?.page ?? 0);
 
-  const [mode, setMode] = useState<Mode>("lire");
   const [indexPage, setIndexPage] = useState(premierePage);
   const [courant, setCourant] = useState(-1);
   const [enLecture, setEnLecture] = useState(false);
@@ -234,23 +248,20 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
   // ---- Modes ----
   const changerMode = useCallback(
     (m: Mode) => {
-      setMode(m);
       if (m !== "lire") setTiroir(null);
-      if (m === "lire") jouer(false);
-      if (m === "veillee") jouer(true);
-      history.replaceState(null, "", m === "lire" ? location.pathname : `#${m}`);
+      onMode(m);
     },
-    [jouer],
+    [onMode],
   );
+  // La veillée part en jouant ; revenir à « Lire » met en pause (pas « Comprendre »).
   useEffect(() => {
-    const h = location.hash.slice(1);
-    if (h === "ecouter" || h === "veillee") setMode(h);
-    const debut = /^t=(\d+(?:\.\d+)?)$/.exec(h);
-    if (debut) {
-      aller(Number(debut[1]));
-      setMode("ecouter");
-    }
-  }, [aller]);
+    if (mode === "veillee") jouer(true);
+    if (mode === "lire" && !masque) jouer(false);
+    if (mode !== "lire") setTiroir(null);
+  }, [mode, masque, jouer]);
+  useEffect(() => {
+    if (debut !== null) aller(debut);
+  }, [debut, aller]);
   useEffect(() => {
     const touche = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -279,7 +290,7 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
   const ecouterVers = (rang: number) => {
     const i = cues.findIndex((c) => c.page === indexPage && c.row === rang);
     setTiroir(null);
-    setMode("ecouter");
+    onMode("ecouter");
     if (i >= 0) {
       aller(cues[i].t);
       jouer(true);
@@ -297,9 +308,8 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
     }
   };
 
-  const versDeLaPage = pages[indexPage].rows
-    .map((r, rang) => ({ rang, numero: numeros[indexPage][rang] }))
-    .filter((v): v is { rang: number; numero: number } => v.numero !== null);
+  // Barre d'écoute visible en écoute, en veillée, ou sur « Comprendre » pendant que le son joue.
+  const ecoute = mode !== "lire" || (masque && enLecture);
   const imageOk = images[indexPage];
   const sonAbsent = sonVerifie && !sonDispo;
   const garder = (el: HTMLElement | null) => {
@@ -307,7 +317,7 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
   };
 
   return (
-    <div className={`${styles.lecteur} ${mode === "lire" ? styles.modeLire : styles.modeEcouter}`}>
+    <div className={`${styles.lecteur} ${ecoute ? styles.modeEcouter : styles.modeLire}`}>
       {/* Pré-chargement des pages : si l'image n'est pas en ligne, la silhouette des mots la remplace. */}
       <div hidden>
         {[indexPage, indexPage + 1].filter((i) => i < pages.length && images[i] === undefined).map((i) => (
@@ -322,105 +332,38 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
         ))}
       </div>
 
-      <section className={styles.tete}>
-        <div className={styles.cadre}>
-          <div className={styles.titre}>
-            <p dir="rtl" className={styles.arabe}>
-              {calage.titleArabic}
-            </p>
-            <div>
-              <h1>{calage.title}</h1>
-              <p className={styles.sous}>
-                <span>{calage.author}</span>
-                <span>{calage.verseCount} vers</span>
-                <span>
-                  <Headphones size={14} aria-hidden /> {calage.kourel} · {formatDuree(duree)}
-                </span>
-                {oeuvre && (
-                  <Link href={`/khassidas/${oeuvre.slug}?tab=information`} className={styles.lien}>
-                    Fiche de l’œuvre <ArrowRight size={14} aria-hidden />
-                  </Link>
-                )}
-              </p>
-            </div>
-          </div>
-          <div className={styles.modes} role="radiogroup" aria-label="Façon de lire">
-            {(
-              [
-                ["lire", BookOpen, "Lire", "La page, à votre rythme"],
-                ["ecouter", Headphones, "Lire et écouter", "Le texte suit le chant"],
-                ["veillee", Moon, "Veillée", "Plein écran, vers par vers"],
-              ] as const
-            ).map(([m, Icone, titre, aide]) => (
-              <button key={m} role="radio" aria-checked={mode === m} onClick={() => changerMode(m)}>
-                <Icone size={20} aria-hidden />
-                <span>
-                  <b>{titre}</b>
-                  <small>{aide}</small>
-                </span>
-              </button>
-            ))}
-          </div>
+      <div className={styles.zone} hidden={masque}>
+        <div className={styles.outils}>
+          <button onClick={() => setIndexPage((p) => Math.max(0, p - 1))} disabled={indexPage === 0} aria-label="Page précédente">
+            <ChevronLeft size={16} />
+          </button>
+          <span>
+            Page {indexPage + 1} / {pages.length}
+          </span>
+          <button
+            onClick={() => setIndexPage((p) => Math.min(pages.length - 1, p + 1))}
+            disabled={indexPage === pages.length - 1}
+            aria-label="Page suivante"
+          >
+            <ChevronRight size={16} />
+          </button>
+          <span className={styles.separe} />
+          <button
+            onClick={() => setLargeur((l) => LARGEURS[Math.max(0, LARGEURS.indexOf(l) - 1)])}
+            aria-label="Réduire la page"
+          >
+            A−
+          </button>
+          <button
+            onClick={() => setLargeur((l) => LARGEURS[Math.min(LARGEURS.length - 1, LARGEURS.indexOf(l) + 1)])}
+            aria-label="Agrandir la page"
+          >
+            A+
+          </button>
         </div>
-      </section>
-
-      <div className={`${styles.cadre} ${styles.zone}`}>
-        <aside className={styles.colonne}>
-          <div className={styles.pagination}>
-            <button onClick={() => setIndexPage((p) => Math.max(0, p - 1))} disabled={indexPage === 0} aria-label="Page précédente">
-              <ChevronLeft size={16} />
-            </button>
-            <span>
-              Page {indexPage + 1} / {pages.length}
-            </span>
-            <button
-              onClick={() => setIndexPage((p) => Math.min(pages.length - 1, p + 1))}
-              disabled={indexPage === pages.length - 1}
-              aria-label="Page suivante"
-            >
-              <ChevronRight size={16} />
-            </button>
-          </div>
-          <ol className={styles.listeVers}>
-            {versDeLaPage.map(({ rang, numero }) => {
-              const i = cues.findIndex((c) => c.page === indexPage && c.row === rang);
-              return (
-                <li key={rang}>
-                  <button
-                    className={pageActive === indexPage && rangActif === rang ? styles.actif : ""}
-                    onClick={() => surVers(rang)}
-                  >
-                    <span className={styles.n}>{numero}</span>
-                    Vers {numero}
-                    <span className={styles.tps}>{i >= 0 ? formatDuree(cues[i].t) : ""}</span>
-                  </button>
-                </li>
-              );
-            })}
-            {!versDeLaPage.length && <li className={styles.vide}>Pas de vers sur cette page.</li>}
-          </ol>
-          <div className={styles.taille}>
-            <span>Taille</span>
-            <button
-              onClick={() => setLargeur((l) => LARGEURS[Math.max(0, LARGEURS.indexOf(l) - 1)])}
-              aria-label="Réduire la page"
-            >
-              A−
-            </button>
-            <button
-              onClick={() => setLargeur((l) => LARGEURS[Math.min(LARGEURS.length - 1, LARGEURS.indexOf(l) + 1)])}
-              aria-label="Agrandir la page"
-            >
-              A+
-            </button>
-          </div>
-          {imageOk === false && (
-            <p className={styles.avis}>
-              La page scannée n’est pas encore en ligne : chaque trait montre un mot, à sa place sur la page.
-            </p>
-          )}
-        </aside>
-
+        {imageOk === false && (
+          <p className={styles.avis}>La page scannée n’est pas encore en ligne : chaque trait montre un mot, à sa place.</p>
+        )}
         <div className={styles.support}>
           <Feuille
             ref={feuille}
@@ -435,7 +378,7 @@ export function Lecteur({ calage, oeuvre }: { calage: Calage; oeuvre: { slug: st
       </div>
 
       {/* Lecteur flottant */}
-      <div className={styles.flottant} inert={mode === "lire"}>
+      <div className={styles.flottant} inert={!ecoute}>
         <button className={styles.play} onClick={() => jouer()} aria-label={enLecture ? "Pause" : "Lecture"}>
           {enLecture ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}
         </button>
