@@ -1,6 +1,7 @@
 "use client";
 // Accueil : ce qui rend le site différent, et les xassidas à écouter. Le sommaire complet est sur /khassidas.
 import { FormEvent, useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Play, Search } from "lucide-react";
@@ -43,6 +44,14 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
   return (
     <main className={styles.accueil}>
       <section className={styles.hero}>
+        <Image
+          src="/images/grande-mosquee-touba.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.mosquee}
+        />
         <div className={`${styles.cadre} ${styles.heroIn}`}>
           <div>
             <p className={styles.surtitre}>Pas une vidéo de paroles</p>
@@ -127,6 +136,32 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
         </div>
       </section>
 
+      <section className={styles.auteur} aria-labelledby="auteur">
+        <div className={`${styles.cadre} ${styles.auteurIn}`}>
+          <figure className={`manuscript-frame ${styles.portrait}`}>
+            <Image
+              src="/images/serigne-touba-historical.png"
+              alt="Portrait historique de Cheikh Ahmadou Bamba entouré de ses compagnons"
+              fill
+              sizes="(max-width: 860px) 90vw, 40vw"
+              className={styles.portraitImg}
+            />
+          </figure>
+          <div>
+            <span className="folio-label">L’auteur</span>
+            <h2 id="auteur">Cheikh Ahmadou Bamba</h2>
+            <p className={styles.dates}>Serigne Touba</p>
+            <p className={styles.auteurTexte}>
+              Fondateur de la voie mouride, il a écrit en arabe les xassidas que les kourels chantent aujourd’hui
+              encore.
+            </p>
+            <p className={styles.auteurTexte}>
+              Ce site ne fait que les donner à lire et à entendre, tels qu’ils ont été imprimés et chantés.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <div className={styles.cadre}>
         {reprise && (
           <Link href={reprise.href} className={styles.reprendre}>
@@ -169,6 +204,17 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
               ))}
             </ul>
           </section>
+        )}
+
+        {chiffres.voix.length > 0 && (
+          <div className={styles.voix}>
+            <span className="folio-label">Les voix que vous entendez</span>
+            <ul>
+              {chiffres.voix.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </div>
         )}
 
         <p className={styles.toutes}>
