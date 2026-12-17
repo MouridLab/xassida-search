@@ -24,6 +24,7 @@
     "import:xassaid:apply": "bun --env-file=.env.local scripts/import-web-khassidas.ts --apply",
     "migrate:minio": "bun --env-file=.env.local scripts/migrate-media-to-minio.ts",
     "import:astahfir": "bun --env-file=.env.local scripts/import-astahfir-media.ts",
+    "import:video": "bun --env-file=.env.local scripts/import-lyric-video.ts",
     "import:jazbul-audio": "bun --env-file=.env.local scripts/import-jazbul-audio.ts",
     "import:library-documents": "bun --env-file=.env.local scripts/import-library-documents.ts",
     "migrate:legacy-covers": "bun --env-file=.env.local scripts/migrate-legacy-covers-to-minio.ts",
