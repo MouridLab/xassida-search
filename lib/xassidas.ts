@@ -1,5 +1,7 @@
 // Une xassida = une seule page : sa fiche du catalogue et, si elle existe, son calage (lire et écouter).
 // Côté serveur seulement.
+import { access } from "node:fs/promises";
+import path from "node:path";
 import { getCatalog } from "./catalog";
 import { listerCalages, chargerCalage } from "./calages-serveur";
 import { normalizeSearch } from "./normalize";
@@ -23,7 +25,31 @@ export type EntreeXassida = {
 
 /** Ce qui est déjà synchronisé, pour l'accueil. */
 /** Un kourel dont on entend la voix, et ce qu'il chante ici. */
-export type Voix = { nom: string; initiales: string };
+export type Voix = { nom: string; initiales: string; image: string | null };
+
+/** « Kourel 1 HT Rufisque » → « kourel-1-ht-rufisque » : nom du fichier de son image. */
+export const fichierDuKourel = (nom: string) =>
+  nom
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Photo ou logo du kourel, s'il a été déposé dans public/images/kourels/ (avec son accord). */
+async function imageDuKourel(nom: string): Promise<string | null> {
+  const base = fichierDuKourel(nom);
+  for (const ext of ["webp", "jpg", "jpeg", "png"]) {
+    const fichier = `images/kourels/${base}.${ext}`;
+    try {
+      await access(path.join(process.cwd(), "public", fichier));
+      return `/${fichier}`;
+    } catch {
+      /* pas cette extension */
+    }
+  }
+  return null;
+}
 
 export type Chiffres = { vers: number; mots: number; secondes: number; kourels: number; voix: Voix[] };
 
@@ -46,12 +72,11 @@ export async function chiffresDuChant(): Promise<Chiffres> {
     mots: calages.reduce((n, c) => n + c.mots, 0),
     secondes: calages.reduce((n, c) => n + c.duree, 0),
     kourels: new Set(calages.map((c) => c.kourel)).size,
-    voix: [...new Set(calages.map((c) => c.kourel))]
-      .sort((a, b) => a.localeCompare(b, "fr"))
-      .map((nom) => ({
-        nom,
-        initiales: partiesDuKourel(nom).initiales,
-      })),
+    voix: await Promise.all(
+      [...new Set(calages.map((c) => c.kourel))]
+        .sort((a, b) => a.localeCompare(b, "fr"))
+        .map(async (nom) => ({ nom, initiales: partiesDuKourel(nom).initiales, image: await imageDuKourel(nom) })),
+    ),
   };
 }
 

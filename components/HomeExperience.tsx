@@ -185,7 +185,11 @@ export function HomeExperience({
               {chiffres.voix.map((v) => (
                 <li key={v.nom}>
                   <span className={styles.medaillon} aria-hidden>
-                    {v.initiales}
+                    {v.image ? (
+                      <Image src={v.image} alt="" fill sizes="104px" className={styles.medaillonImg} />
+                    ) : (
+                      v.initiales
+                    )}
                   </span>
                   <span className={styles.nomKourel}>{v.nom}</span>
                 </li>

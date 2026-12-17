@@ -573,6 +573,8 @@
   gap: 8px;
 }
 .medaillon {
+  position: relative;
+  overflow: hidden;
   display: grid;
   place-items: center;
   width: 104px;
@@ -799,4 +801,8 @@
 .defileKourel {
   font-size: 12px;
   color: rgb(var(--muted));
+}
+
+.medaillonImg {
+  object-fit: cover;
 }
