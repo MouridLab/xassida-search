@@ -32,6 +32,8 @@ export type Calage = {
   titleArabic: string;
   author: string;
   kourel: string;
+  /** Dadj : la manière (l'air) dont le kourel chante, s'il est connu. */
+  dadj?: string | null;
   /** Lien public de l'enregistrement (YouTube…), s'il existe. */
   source?: string | null;
   audio: { duration: number };
@@ -49,6 +51,7 @@ export type ResumeCalage = {
   titre: string;
   titreArabe: string;
   kourel: string;
+  dadj: string | null;
   vers: number;
   duree: number;
   /** Mots chantés, chacun synchronisé sur l'enregistrement. */
@@ -62,6 +65,7 @@ export function resumer(c: Calage): ResumeCalage {
     titre: c.title,
     titreArabe: c.titleArabic,
     kourel: c.kourel,
+    dadj: c.dadj ?? null,
     vers: c.verseCount,
     duree: c.audio.duration,
     mots: motsChantes(c),

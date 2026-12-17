@@ -730,17 +730,6 @@
   line-height: 1.35;
   color: rgb(var(--ink));
 }
-.chante {
-  font-size: 13px;
-  font-style: italic;
-  color: rgb(var(--muted));
-}
-.chante a {
-  color: rgb(var(--brand));
-  text-decoration: underline;
-  text-decoration-color: rgb(var(--gold) / 0.5);
-  text-underline-offset: 3px;
-}
 @media (min-width: 860px) {
   .voix ul {
     grid-template-columns: repeat(3, 1fr);

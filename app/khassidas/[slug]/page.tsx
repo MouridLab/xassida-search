@@ -20,10 +20,10 @@ export default async function PageOeuvre({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; version?: string }>;
 }) {
-  const [{ slug }, { tab }] = await Promise.all([params, searchParams]);
-  const x = await chargerXassida(slug);
+  const [{ slug }, { tab, version }] = await Promise.all([params, searchParams]);
+  const x = await chargerXassida(slug, version);
   if (!x) notFound();
   return <PageXassida x={x} ongletDemande={tab ? (ONGLETS[tab] ?? tab) : undefined} />;
 }

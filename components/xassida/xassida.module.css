@@ -282,3 +282,63 @@
     display: none;
   }
 }
+
+/* Versions chantées : un kourel, un dadj */
+.versions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 22px;
+}
+.versionsTitre {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+.versions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.versions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 12px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.versions a:hover {
+  border-color: rgb(var(--gold));
+}
+.versions a[aria-current] {
+  border-color: rgb(var(--brand));
+  background: rgb(var(--brand));
+  color: rgb(var(--canvas));
+}
+.versions a[aria-current] svg {
+  color: rgb(var(--gold));
+}
+.versions a span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.versions strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.versions small {
+  font-size: 11px;
+  opacity: 0.75;
+}

@@ -2,7 +2,7 @@
 // La page d'une xassida : une seule porte, quatre onglets (Lire, Écouter, Veillée, Comprendre).
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, ExternalLink, FileText, Headphones, Info, Moon } from "lucide-react";
+import { ArrowLeft, BookOpen, ExternalLink, FileText, Headphones, Info, Mic2, Moon } from "lucide-react";
 import { Lecteur, type ModeLecteur } from "@/components/lecteur/Lecteur";
 import { formatDuree } from "@/lib/calage";
 import type { Xassida } from "@/lib/xassidas";
@@ -44,7 +44,6 @@ export function PageXassida({ x, ongletDemande }: { x: Xassida; ongletDemande?: 
   const sousTitre = [
     x.auteur,
     x.vers ? `${x.vers} vers` : null,
-    calage ? `chanté par ${calage.kourel}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -66,6 +65,9 @@ export function PageXassida({ x, ongletDemande }: { x: Xassida; ongletDemande?: 
             <h1>{x.titre}</h1>
             <p className={styles.sous}>{sousTitre}</p>
           </div>
+          {x.versions.length > 0 && calage && (
+            <Versions versions={x.versions} actuelle={calage.slug} onglet={onglet} />
+          )}
           <nav className={styles.onglets} aria-label="Façon de lire">
             {onglets.map(([id, nom, Icone]) => (
               <button
@@ -83,6 +85,7 @@ export function PageXassida({ x, ongletDemande }: { x: Xassida; ongletDemande?: 
 
       {calage ? (
         <Lecteur
+          key={calage.slug}
           calage={calage}
           mode={onglet === "comprendre" ? "lire" : (onglet as ModeLecteur)}
           onMode={(m) => choisir(m)}
@@ -153,6 +156,39 @@ function SansCalage({ x, ecouter }: { x: Xassida; ecouter: boolean }) {
   );
 }
 
+/** Choisir la version : quel kourel, sur quel dadj. Une même xassida peut être chantée par plusieurs kourels,
+ *  et sur plusieurs dadj. */
+function Versions({ versions, actuelle, onglet }: { versions: Xassida["versions"]; actuelle: string; onglet: Onglet }) {
+  const ancre = onglet === "lire" ? "" : `#${onglet}`;
+  return (
+    <div className={styles.versions}>
+      <span className={styles.versionsTitre}>
+        {versions.length > 1 ? `${versions.length} versions chantées` : "Version chantée"}
+      </span>
+      <ul>
+        {versions.map((v) => (
+          <li key={v.slug}>
+            <Link
+              href={`?version=${v.slug}${ancre}`}
+              scroll={false}
+              replace
+              aria-current={v.slug === actuelle ? "true" : undefined}
+            >
+              <Mic2 size={15} aria-hidden />
+              <span>
+                <strong>{v.kourel}</strong>
+                <small>
+                  {v.dadj ? `Dadj ${v.dadj}` : "Dadj non renseigné"} · {formatDuree(v.duree)}
+                </small>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Comprendre({ x }: { x: Xassida }) {
   const c = x.calage;
   const lignes: [string, React.ReactNode][] = [
@@ -196,6 +232,12 @@ function Comprendre({ x }: { x: Xassida }) {
                 <dt>Kourel</dt>
                 <dd>{c.kourel}</dd>
               </div>
+              {c.dadj && (
+                <div>
+                  <dt>Dadj</dt>
+                  <dd>{c.dadj}</dd>
+                </div>
+              )}
               <div>
                 <dt>Durée</dt>
                 <dd>{formatDuree(c.audio.duration)}</dd>

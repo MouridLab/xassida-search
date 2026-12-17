@@ -216,14 +216,6 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
                     {v.initiales}
                   </span>
                   <span className={styles.nomKourel}>{v.nom}</span>
-                  <span className={styles.chante}>
-                    {v.xassidas.map((x, i) => (
-                      <span key={x.href}>
-                        {i > 0 && " · "}
-                        <Link href={x.href}>{x.titre}</Link>
-                      </span>
-                    ))}
-                  </span>
                 </li>
               ))}
             </ul>

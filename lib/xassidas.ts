@@ -23,7 +23,7 @@ export type EntreeXassida = {
 
 /** Ce qui est déjà synchronisé, pour l'accueil. */
 /** Un kourel dont on entend la voix, et ce qu'il chante ici. */
-export type Voix = { nom: string; initiales: string; xassidas: { titre: string; href: string }[] };
+export type Voix = { nom: string; initiales: string };
 
 export type Chiffres = { vers: number; mots: number; secondes: number; kourels: number; voix: Voix[] };
 
@@ -51,9 +51,6 @@ export async function chiffresDuChant(): Promise<Chiffres> {
       .map((nom) => ({
         nom,
         initiales: partiesDuKourel(nom).initiales,
-        xassidas: calages
-          .filter((c) => c.kourel === nom)
-          .map((c) => ({ titre: c.titre, href: `/khassidas/${c.oeuvre ?? c.slug}` })),
       })),
   };
 }
@@ -116,14 +113,21 @@ export type Xassida = {
   documents: Document[];
   voisines: Voisine[];
   calage: Calage | null;
+  /** Toutes les versions chantées de l'œuvre (un kourel, un dadj) ; celle affichée est `calage`. */
+  versions: Version[];
 };
+
+export type Version = { slug: string; kourel: string; dadj: string | null; duree: number };
 
 const AUTEUR = "Cheikh Ahmadou Bamba";
 
-export async function chargerXassida(slug: string): Promise<Xassida | null> {
+export async function chargerXassida(slug: string, version?: string): Promise<Xassida | null> {
   const calages = await listerCalages();
-  const resume = calages.find((c) => c.oeuvre === slug) ?? calages.find((c) => c.slug === slug && !c.oeuvre);
+  const siennes = calages.filter((c) => c.oeuvre === slug);
+  if (!siennes.length) siennes.push(...calages.filter((c) => c.slug === slug && !c.oeuvre));
+  const resume = siennes.find((c) => c.slug === version) ?? siennes[0];
   const calage = resume ? await chargerCalage(resume.slug) : null;
+  const versions: Version[] = siennes.map((c) => ({ slug: c.slug, kourel: c.kourel, dadj: c.dadj, duree: c.duree }));
 
   const db = isConfigured ? publicServerClient() : null;
   const { data: k } = db
@@ -150,6 +154,7 @@ export async function chargerXassida(slug: string): Promise<Xassida | null> {
       documents: [],
       voisines: [],
       calage,
+      versions,
     };
   }
 
@@ -211,6 +216,7 @@ export async function chargerXassida(slug: string): Promise<Xassida | null> {
       .slice(0, 4)
       .map((a) => ({ slug: a.slug, titre: a.title, titreArabe: a.arabic_title })),
     calage,
+    versions,
   };
 }
 

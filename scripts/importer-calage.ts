@@ -1,14 +1,14 @@
 // Range le calage d'une xassida (project.json de xassida-videos) dans data/calages/<slug>.json.
 // Seules la géométrie des pages et les moments chantés sont gardés : ni son, ni image, ni nom de fichier source.
 //
-//   bun scripts/importer-calage.ts <chemin/vers/project.json> [--oeuvre <slug du catalogue>]
+//   bun scripts/importer-calage.ts <chemin/vers/project.json> [--oeuvre <slug du catalogue>] [--dadj <nom du dadj>]
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Calage, LigneCalage, RangCalage } from "../lib/calage";
 
 const [fichier, ...options] = process.argv.slice(2);
 if (!fichier) {
-  console.error("Usage : bun scripts/importer-calage.ts <project.json> [--oeuvre <slug>]");
+  console.error("Usage : bun scripts/importer-calage.ts <project.json> [--oeuvre <slug>] [--dadj <nom>]");
   process.exit(1);
 }
 const i = options.indexOf("--oeuvre");
@@ -16,6 +16,8 @@ const oeuvre = i >= 0 ? options[i + 1] : null;
 
 const p = JSON.parse(await readFile(fichier, "utf8"));
 if (p.format !== "xassida-calage/1") throw new Error(`${fichier} : format inconnu (${p.format})`);
+const j = options.indexOf("--dadj");
+const dadj: string | null = j >= 0 ? options[j + 1] : (p.dadj ?? null);
 
 const ligne = (l: LigneCalage): LigneCalage => ({
   top: l.top,
@@ -42,6 +44,7 @@ const calage: Calage = {
   titleArabic: p.titleArabic,
   author: p.author,
   kourel: p.kourel,
+  ...(dadj ? { dadj } : {}),
   source: /^https?:\/\//.test(audio) ? audio.replace(/\?si=.*$/, "") : null,
   audio: { duration: p.audio.duration },
   verseCount: p.verseCount,
