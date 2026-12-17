@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { DefileVers } from "@/components/DefileVers";
 import { VersDuJour } from "@/components/VersDuJour";
 import type { VersDuJour as VersDuJourDonnees } from "@/lib/vers-du-jour";
 import { useRouter } from "next/navigation";
@@ -20,10 +21,12 @@ export function HomeExperience({
   xassidas,
   chiffres,
   vers,
+  defile,
 }: {
   xassidas: EntreeXassida[];
   chiffres: Chiffres;
   vers: VersDuJourDonnees | null;
+  defile: VersDuJourDonnees[];
 }) {
   const router = useRouter();
   const [requete, setRequete] = useState("");
@@ -95,32 +98,17 @@ export function HomeExperience({
           <h2 id="difference" className="folio-label">
             Ce qui change ici
           </h2>
+          <DefileVers vers={defile} />
           <div className={styles.trois}>
             <div className={styles.point}>
-              <span className={`${styles.visuel} ${styles.vPage}`} aria-hidden>
-                <i style={{ width: "72%" }} />
-                <i style={{ width: "92%" }} />
-                <i style={{ width: "84%" }} />
-                <i style={{ width: "60%" }} />
-              </span>
               <h3>La page d’origine</h3>
               <p>Le texte tel qu’il est imprimé dans l’édition : ni recopié, ni retapé, ni mis en forme par une vidéo.</p>
             </div>
             <div className={styles.point}>
-              <span className={`${styles.visuel} ${styles.vVoix}`} aria-hidden>
-                <i />
-                <i className={styles.enCours} />
-                <i />
-              </span>
               <h3>Mot par mot, sur la voix</h3>
               <p>Chaque vers est calé sur l’enregistrement du kourel : le mot s’éclaire au moment où il est chanté.</p>
             </div>
             <div className={styles.point}>
-              <span className={`${styles.visuel} ${styles.vSource}`} aria-hidden>
-                <b>Édition</b>
-                <b>Kourel</b>
-                <b>Relecture</b>
-              </span>
               <h3>Rien sans source</h3>
               <p>L’édition et le kourel sont cités, et chaque page dit si un connaisseur l’a relue, ou pas encore.</p>
             </div>
@@ -148,15 +136,6 @@ export function HomeExperience({
 
       <section className={styles.auteur} aria-labelledby="auteur">
         <div className={`${styles.cadre} ${styles.auteurIn}`}>
-          <figure className={`manuscript-frame ${styles.portrait}`}>
-            <Image
-              src="/images/serigne-touba-historical.png"
-              alt="Portrait historique de Cheikh Ahmadou Bamba entouré de ses compagnons"
-              fill
-              sizes="(max-width: 860px) 90vw, 40vw"
-              className={styles.portraitImg}
-            />
-          </figure>
           <div>
             <span className="folio-label">L’auteur</span>
             <h2 id="auteur">Cheikh Ahmadou Bamba</h2>

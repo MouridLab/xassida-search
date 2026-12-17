@@ -405,85 +405,6 @@
   line-height: 1.6;
   color: rgb(var(--muted));
 }
-.visuel {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 10px;
-  height: 96px;
-  padding: 0 22px;
-  border: 1px solid rgb(var(--line));
-  border-radius: 4px;
-  background: #fbf6e9;
-}
-.visuel i {
-  display: block;
-  height: 6px;
-  border-radius: 4px;
-  background: #3a352b;
-  opacity: 0.8;
-}
-.vVoix i {
-  width: 88%;
-  opacity: 0.18;
-}
-.vVoix i:first-child {
-  opacity: 0.85;
-}
-.vVoix .enCours {
-  position: relative;
-  opacity: 1;
-  background: linear-gradient(to left, #3a352b var(--p, 55%), rgb(58 53 43 / 0.18) var(--p, 55%));
-  animation: chant 3.2s linear infinite;
-}
-.vVoix .enCours::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 11px;
-  height: 2px;
-  width: var(--p, 55%);
-  border-radius: 2px;
-  background: rgb(var(--gold));
-  box-shadow: 0 0 8px rgb(169 133 61 / 0.7);
-}
-@property --p {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-@keyframes chant {
-  from {
-    --p: 0%;
-  }
-  to {
-    --p: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vVoix .enCours {
-    animation: none;
-    --p: 55%;
-  }
-}
-.vSource {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.vSource b {
-  padding: 5px 10px;
-  border: 1px solid rgb(var(--gold) / 0.5);
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(var(--gold));
-}
 .chiffres {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -633,23 +554,12 @@
   gap: 40px;
   align-items: center;
 }
-@media (min-width: 860px) {
-  .auteurIn {
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 72px;
-  }
+.auteurIn {
+  justify-items: center;
+  text-align: center;
 }
-.portrait {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  max-width: 420px;
-  margin: 0;
-  overflow: hidden;
-  background: rgb(var(--surface));
-}
-.portraitImg {
-  object-fit: cover;
-  filter: grayscale(0.12) sepia(0.14);
+.auteurIn .auteurTexte {
+  margin-inline: auto;
 }
 .auteur h2 {
   margin: 14px 0 0;
@@ -854,4 +764,83 @@
   font-size: 11px;
   font-style: italic;
   color: rgb(255 255 255 / 0.45);
+}
+
+/* Le défilé de vrais vers */
+.defile {
+  width: 100vw;
+  margin: 28px 0 8px calc(50% - 50vw);
+  padding: 8px 0 12px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.defileRail {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: defiler linear infinite;
+}
+.defile:hover .defileRail {
+  animation-play-state: paused;
+}
+@keyframes defiler {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .defileRail {
+    animation: none;
+  }
+}
+.defileRail li {
+  width: 380px;
+}
+@media (max-width: 640px) {
+  .defileRail li {
+    width: 290px;
+  }
+}
+.defileCarte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.defileCarte > div:first-child {
+  margin-bottom: 12px;
+  box-shadow:
+    0 0 0 1px rgb(var(--line)),
+    0 14px 30px -18px rgb(30 36 32 / 0.35);
+  transition: box-shadow 0.2s;
+}
+.defileCarte:hover > div:first-child {
+  box-shadow:
+    0 0 0 1px rgb(var(--gold)),
+    0 14px 30px -18px rgb(30 36 32 / 0.45);
+}
+.defileAr {
+  font-family: Amiri, serif;
+  font-size: 20px;
+  line-height: 1.4;
+  color: rgb(var(--brand));
+}
+.defileTitre {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--ink));
+}
+.defileKourel {
+  font-size: 12px;
+  color: rgb(var(--muted));
 }
