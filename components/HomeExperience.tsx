@@ -134,23 +134,6 @@ export function HomeExperience({
         </div>
       </section>
 
-      <section className={styles.auteur} aria-labelledby="auteur">
-        <div className={`${styles.cadre} ${styles.auteurIn}`}>
-          <div>
-            <span className="folio-label">L’auteur</span>
-            <h2 id="auteur">Cheikh Ahmadou Bamba</h2>
-            <p className={styles.dates}>Serigne Touba</p>
-            <p className={styles.auteurTexte}>
-              Fondateur de la voie mouride, il a écrit en arabe les xassidas que les kourels chantent aujourd’hui
-              encore.
-            </p>
-            <p className={styles.auteurTexte}>
-              Ce site ne fait que les donner à lire et à entendre, tels qu’ils ont été imprimés et chantés.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <div className={styles.cadre}>
         {reprise && (
           <Link href={reprise.href} className={styles.reprendre}>
