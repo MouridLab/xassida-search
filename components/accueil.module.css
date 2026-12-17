@@ -594,47 +594,19 @@
   color: rgb(var(--surface));
 }
 
-/* Sommaire : comme la table des matières d'un livre */
-.sommaire {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  column-gap: 56px;
+.toutes {
+  margin: 28px 0 0;
+  text-align: center;
 }
-@media (min-width: 860px) {
-  .sommaire {
-    columns: 2;
-  }
-}
-.sommaire li {
-  break-inside: avoid;
-}
-.sommaire a {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  height: 46px;
-  padding-top: 13px;
-}
-.sommaire b {
-  font-size: 16px;
-  font-weight: 500;
-}
-.sommaire a:hover b {
+.toutes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgb(var(--brand));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: rgb(var(--brand));
-}
-.points {
-  flex: 1;
-  min-width: 24px;
-  border-bottom: 1px dotted rgb(var(--muted) / 0.45);
-  transform: translateY(-4px);
-}
-.sommaire .ar {
-  font-size: 21px;
-  line-height: 1;
-  color: rgb(var(--brand));
-}
-.sommaire .numero {
-  width: 22px;
-  flex: none;
 }

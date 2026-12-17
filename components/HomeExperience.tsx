@@ -1,11 +1,10 @@
 "use client";
-// Accueil = une seule porte : le bandeau (chercher), puis la liste des xassidas. Un clic ouvre leur page.
-import { FormEvent, useEffect, useMemo, useState } from "react";
+// Accueil : ce qui rend le site différent, et les xassidas à écouter. Le sommaire complet est sur /khassidas.
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Play, Search } from "lucide-react";
+import { ArrowRight, Play, Search } from "lucide-react";
 import { lireDerniereEcoute, type DerniereEcoute } from "@/lib/derniere-ecoute";
-import { normalizeSearch } from "@/lib/normalize";
 import {
   hasUsefulReadingProgress,
   readLatestReadingProgress,
@@ -17,6 +16,7 @@ import styles from "./accueil.module.css";
 export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida[]; chiffres: Chiffres }) {
   const router = useRouter();
   const [requete, setRequete] = useState("");
+  const aEcouterVisibles = xassidas.filter((x) => x.ecoute !== null);
   const [lecture, setLecture] = useState<ReadingProgress | null>(null);
   const [ecoute, setEcoute] = useState<DerniereEcoute | null>(null);
 
@@ -25,15 +25,6 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
     setLecture(hasUsefulReadingProgress(saved) ? saved : null);
     setEcoute(lireDerniereEcoute(window.localStorage));
   }, []);
-
-  const visibles = useMemo(() => {
-    const q = normalizeSearch(requete.trim());
-    return xassidas.filter(
-      (x) => !q || x.recherche.includes(q),
-    );
-  }, [xassidas, requete]);
-  const aEcouterVisibles = visibles.filter((x) => x.ecoute !== null);
-  const sommaire = visibles.filter((x) => x.ecoute === null);
 
   // Le bouton cherche aussi dans les textes, au-delà des titres.
   function chercher(e: FormEvent) {
@@ -180,40 +171,11 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
           </section>
         )}
 
-        {sommaire.length > 0 && (
-          <section aria-labelledby="sommaire">
-            <div className={styles.teteListe}>
-              <div>
-                <span className="folio-label">Sommaire · {xassidas.length} xassidas</span>
-                <h2 id="sommaire">Toutes les xassidas</h2>
-              </div>
-            </div>
-            <ol className={styles.sommaire}>
-              {sommaire.map((x, i) => (
-                <li key={x.slug}>
-                  <Link href={`/khassidas/${x.slug}`}>
-                    <span className={styles.numero}>{String(i + 1).padStart(2, "0")}</span>
-                    <b>{x.titre}</b>
-                    <span className={styles.points} aria-hidden />
-                    {x.titreArabe && (
-                      <span dir="rtl" className={styles.ar}>
-                        {x.titreArabe}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {!visibles.length && (
-          <p className={styles.rien}>
-            Aucun titre ne correspond.{" "}
-            {requete.trim().length >= 2 && (
-              <Link href={`/search?q=${encodeURIComponent(requete.trim())}`}>Chercher « {requete.trim()} » dans les textes</Link>
-            )}
-          </p>
-        )}
+        <p className={styles.toutes}>
+          <Link href="/khassidas">
+            Voir le sommaire des {xassidas.length} xassidas <ArrowRight size={15} aria-hidden />
+          </Link>
+        </p>
       </div>
     </main>
   );

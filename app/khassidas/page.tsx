@@ -1,6 +1,9 @@
-import { permanentRedirect } from "next/navigation";
+import { Sommaire } from "@/components/xassida/Sommaire";
+import { listeDesXassidas } from "@/lib/xassidas";
 
-// La liste des xassidas est l'accueil : une seule porte.
-export default function Khassidas() {
-  permanentRedirect("/");
+export const metadata = { title: "Les xassidas" };
+export const revalidate = 300;
+
+export default async function PageSommaire() {
+  return <Sommaire xassidas={await listeDesXassidas()} />;
 }

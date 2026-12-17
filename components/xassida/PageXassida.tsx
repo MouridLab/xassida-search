@@ -53,7 +53,7 @@ export function PageXassida({ x, ongletDemande }: { x: Xassida; ongletDemande?: 
     <main className={styles.page}>
       <section className={styles.entete}>
         <div className={styles.cadre}>
-          <Link href="/" className={styles.fil}>
+          <Link href="/khassidas" className={styles.fil}>
             <ArrowLeft size={14} aria-hidden /> Xassidas
           </Link>
           <div className={styles.titre}>

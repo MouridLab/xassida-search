@@ -8,7 +8,7 @@ import { Logo } from "./Logo";
 import { cn } from "@/lib/utils";
 
 const liens = [
-  ["Xassidas", "/", (p: string) => p === "/" || p.startsWith("/khassidas") || p.startsWith("/lecture") || p.startsWith("/search")],
+  ["Xassidas", "/khassidas", (p: string) => p.startsWith("/khassidas") || p.startsWith("/lecture") || p.startsWith("/search")],
   ["Kourels", "/kourels", (p: string) => p.startsWith("/kourels")],
   ["À propos", "/a-propos", (p: string) => p.startsWith("/a-propos")],
 ] as const;
