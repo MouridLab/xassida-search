@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { VersDuJour } from "@/components/VersDuJour";
+import type { VersDuJour as VersDuJourDonnees } from "@/lib/vers-du-jour";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Play, Search } from "lucide-react";
 import { lireDerniereEcoute, type DerniereEcoute } from "@/lib/derniere-ecoute";
@@ -14,7 +16,15 @@ import {
 import type { Chiffres, EntreeXassida } from "@/lib/xassidas";
 import styles from "./accueil.module.css";
 
-export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida[]; chiffres: Chiffres }) {
+export function HomeExperience({
+  xassidas,
+  chiffres,
+  vers,
+}: {
+  xassidas: EntreeXassida[];
+  chiffres: Chiffres;
+  vers: VersDuJourDonnees | null;
+}) {
   const router = useRouter();
   const [requete, setRequete] = useState("");
   const aEcouterVisibles = xassidas.filter((x) => x.ecoute !== null);
@@ -76,7 +86,7 @@ export function HomeExperience({ xassidas, chiffres }: { xassidas: EntreeXassida
               <button type="submit">Rechercher</button>
             </form>
           </div>
-          <Basmala />
+          {vers ? <VersDuJour vers={vers} /> : <Basmala />}
         </div>
       </section>
 
