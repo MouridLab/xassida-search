@@ -15,7 +15,9 @@ export function PageXassida({ x, ongletDemande }: { x: Xassida; ongletDemande?: 
   const peutEcouter = Boolean(calage || x.audio || x.youtube);
   const onglets: [Onglet, string, typeof BookOpen][] = [
     ["lire", "Lire", BookOpen],
-    ...(peutEcouter ? ([["ecouter", "Écouter", Headphones]] as [Onglet, string, typeof BookOpen][]) : []),
+    ...(peutEcouter
+      ? ([["ecouter", "Écouter", Headphones]] as [Onglet, string, typeof BookOpen][])
+      : []),
     ...(calage ? ([["veillee", "Veillée", Moon]] as [Onglet, string, typeof BookOpen][]) : []),
     ["comprendre", "Comprendre", Info],
   ];
@@ -49,27 +51,34 @@ export function PageXassida({ x, ongletDemande }: { x: Xassida; ongletDemande?: 
 
   return (
     <main className={styles.page}>
-      <section className={styles.cadre}>
-        <Link href="/" className={styles.fil}>
-          <ArrowLeft size={14} aria-hidden /> Xassidas
-        </Link>
-        <div className={styles.titre}>
-          {x.titreArabe && (
-            <p dir="rtl" className={styles.arabe}>
-              {x.titreArabe}
-            </p>
-          )}
-          <h1>{x.titre}</h1>
-          <p className={styles.sous}>{sousTitre}</p>
+      <section className={styles.entete}>
+        <div className={styles.cadre}>
+          <Link href="/" className={styles.fil}>
+            <ArrowLeft size={14} aria-hidden /> Xassidas
+          </Link>
+          <div className={styles.titre}>
+            <span className="folio-label">{calage ? "Œuvre calée sur le chant" : "Œuvre"}</span>
+            {x.titreArabe && (
+              <p dir="rtl" className={styles.arabe}>
+                {x.titreArabe}
+              </p>
+            )}
+            <h1>{x.titre}</h1>
+            <p className={styles.sous}>{sousTitre}</p>
+          </div>
+          <nav className={styles.onglets} aria-label="Façon de lire">
+            {onglets.map(([id, nom, Icone]) => (
+              <button
+                key={id}
+                aria-current={onglet === id ? "page" : undefined}
+                onClick={() => choisir(id)}
+              >
+                <Icone size={17} aria-hidden />
+                {nom}
+              </button>
+            ))}
+          </nav>
         </div>
-        <nav className={styles.onglets} aria-label="Façon de lire">
-          {onglets.map(([id, nom, Icone]) => (
-            <button key={id} aria-current={onglet === id ? "page" : undefined} onClick={() => choisir(id)}>
-              <Icone size={17} aria-hidden />
-              {nom}
-            </button>
-          ))}
-        </nav>
       </section>
 
       {calage ? (
@@ -150,7 +159,9 @@ function Comprendre({ x }: { x: Xassida }) {
     ["Auteur", x.auteur],
     ...(x.vers ? ([["Vers", x.vers]] as [string, React.ReactNode][]) : []),
     ...(x.themes.length ? ([["Thèmes", x.themes.join(", ")]] as [string, React.ReactNode][]) : []),
-    ...(x.autresNoms.length ? ([["Autres noms", x.autresNoms.join(", ")]] as [string, React.ReactNode][]) : []),
+    ...(x.autresNoms.length
+      ? ([["Autres noms", x.autresNoms.join(", ")]] as [string, React.ReactNode][])
+      : []),
     ...(x.source ? ([["Source du texte", x.source]] as [string, React.ReactNode][]) : []),
     ["Relecture", x.reluPar ? `Relu par ${x.reluPar}` : "Pas encore relu par un connaisseur"],
   ];
@@ -163,8 +174,8 @@ function Comprendre({ x }: { x: Xassida }) {
             <p className={styles.description}>{x.description}</p>
           ) : (
             <p className={styles.attente}>
-              La présentation de cette xassida n’est pas encore rédigée. Elle citera ses sources et sera relue avant
-              publication.
+              La présentation de cette xassida n’est pas encore rédigée. Elle citera ses sources et
+              sera relue avant publication.
             </p>
           )}
           <dl className={styles.fiche}>

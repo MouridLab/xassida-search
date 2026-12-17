@@ -1,6 +1,6 @@
 /* Lecteur : Lire / Lire et écouter / Veillée. Couleurs du site (globals.css). */
 .lecteur {
-  --papier: #fffdf8;
+  --papier: #fbf6e9;
   --encre-mot: #2e2a22;
   --or-clair: #e9cf95;
   --vert-nuit: #0c1f18;
@@ -204,9 +204,9 @@
   width: min(940px, calc(100% - 24px));
   padding: 10px 14px;
   border-radius: 18px;
-  background: #16181a;
+  background: rgb(18 63 48);
   color: #fff;
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
+  box-shadow: 0 20px 50px rgb(18 63 48 / 0.35);
   transform: translate(-50%, 150%);
   transition: transform 0.35s;
 }
@@ -226,7 +226,7 @@
   border: 0;
   border-radius: 50%;
   background: #fff;
-  color: #16181a;
+  color: rgb(18 63 48);
 }
 .info {
   min-width: 0;

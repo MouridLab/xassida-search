@@ -30,16 +30,19 @@ export function SiteHeader() {
     localStorage.setItem("xassida-theme", v ? "dark" : "light");
   }
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1080px] items-center gap-6 px-5 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-5 sm:px-8">
         <Logo />
-        <nav className="ml-auto flex items-center gap-4 text-[13px] sm:gap-7 sm:text-sm" aria-label="Menu">
+        <nav className="ml-auto flex h-full items-center" aria-label="Menu">
           {liens.map(([nom, href, actif]) => (
             <Link
               key={href}
               href={href}
               aria-current={actif(pathname) ? "page" : undefined}
-              className={cn("text-muted transition hover:text-ink", actif(pathname) && "font-medium text-ink")}
+              className={cn(
+                "relative grid h-full place-items-center whitespace-nowrap px-2.5 text-[10px] font-semibold uppercase tracking-[.12em] text-muted transition hover:text-ink sm:px-4 sm:text-[11px]",
+                actif(pathname) && "text-ink after:absolute after:bottom-0 after:h-px after:w-full after:bg-gold",
+              )}
             >
               {nom}
             </Link>
