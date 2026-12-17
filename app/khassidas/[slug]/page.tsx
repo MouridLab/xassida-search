@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { isConfigured, publicServerClient } from "@/lib/supabase";
 import { ReaderView } from "@/components/ReaderView";
+import { LyricVideos } from "@/components/khassidas/LyricVideos";
+import type { LyricVideo } from "@/lib/lyric-videos";
 import { normalizeSearch } from "@/lib/normalize";
 export default async function WorkPage({
   params,
@@ -20,7 +22,7 @@ export default async function WorkPage({
     .eq("is_verified", true)
     .single();
   if (!k) notFound();
-  const [{ data: chunks }, { data: related }, { data: media }, { data: relatedCovers }, { data: editions }] = await Promise.all([
+  const [{ data: chunks }, { data: related }, { data: media }, { data: relatedCovers }, { data: editions }, { data: videos }] = await Promise.all([
     db
       .from("khassida_chunks")
       .select("*")
@@ -51,6 +53,12 @@ export default async function WorkPage({
       .eq("khassida_id", k.id)
       .eq("validation_status", "verified")
       .order("language"),
+    db
+      .from("lyric_videos")
+      .select("id,slug,title,kourel,duration_seconds,youtube_url,short_youtube_url,short_object_key,poster_object_key")
+      .eq("khassida_id", k.id)
+      .eq("is_verified", true)
+      .order("created_at"),
   ]);
   const mediaUrl = (kind: "pdf" | "audio" | "cover", fallback: string | null) => {
     const item = media?.find((candidate) => candidate.kind === kind);
@@ -101,7 +109,10 @@ export default async function WorkPage({
     url: `/api/edition-media/${edition.id}`,
   }));
   return (
-    <ReaderView work={resolved} chunks={chunks || []} editions={resolvedEditions} related={resolvedRelated} relatedMode={hasRelevantRelated ? "related" : "discover"} initialTab={tab} initialPassageId={passage} />
+    <>
+      <ReaderView work={resolved} chunks={chunks || []} editions={resolvedEditions} related={resolvedRelated} relatedMode={hasRelevantRelated ? "related" : "discover"} initialTab={tab} initialPassageId={passage} />
+      <LyricVideos videos={(videos || []) as LyricVideo[]} />
+    </>
   );
 }
 
