@@ -12,6 +12,7 @@ Ce dossier est la documentation de référence du projet. Il sépare volontairem
 6. [Ajouter un nouveau khassida](./AJOUTER-UN-KHASSIDA.md) — procédure éditoriale détaillée.
 7. [Audit du code mort](./AUDIT-CODE-MORT.md) — éléments inutilisés, obsolètes ou à confirmer.
 8. [Commandes Supabase](./SUPABASE-COMMANDS.md) — aide-mémoire CLI, migrations, sécurité et backups.
+9. [Vidéos « vers par vers »](./VIDEOS-VERS-PAR-VERS.md) — import des kits xassida-videos, accord du kourel, stockage distant.
 
 ## Périmètre fonctionnel
 

@@ -58,9 +58,15 @@ xassida-media/
 │       └── editions/
 │           └── {langue}/
 │               └── {uuid}-{nom-nettoye}.pdf
-└── library/
-    └── {slug}/
-        └── {slug}.pdf
+├── library/
+│   └── {slug}/
+│       └── {slug}.pdf
+└── videos/
+    └── {khassida_id}/
+        └── {slug}/
+            ├── video.mp4
+            ├── short.mp4
+            └── miniature.png
 ```
 
 Les UUID évitent les collisions lors d’un nouvel import. Le nom d’origine est nettoyé par `safeObjectName` : suppression des accents et remplacement des caractères dangereux.
