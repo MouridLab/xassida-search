@@ -1,0 +1,813 @@
+/* Accueil : une recherche, puis la liste des xassidas. */
+.accueil {
+  --or-clair: #e9cf95;
+  --vert-profond: 18 63 48;
+  padding-bottom: 80px;
+}
+.cadre {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+@media (min-width: 640px) {
+  .cadre {
+    padding: 0 32px;
+  }
+}
+.ar {
+  font-family: Amiri, serif;
+}
+/* Accroche */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 96px;
+  background: radial-gradient(110% 120% at 80% 100%, #1d5a43 0%, rgb(var(--vert-profond)) 45%, #0b2a20 100%);
+  color: #fff;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M40 6 L49 31 L74 40 L49 49 L40 74 L31 49 L6 40 L31 31 Z'/%3E%3Crect x='24' y='24' width='32' height='32' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+}
+.heroIn {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .heroIn {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+  }
+}
+.surtitre {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+.hero h1 {
+  margin: 16px 0 18px;
+  font-size: clamp(38px, 5.5vw, 58px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--or-clair);
+}
+.chapeau {
+  max-width: 560px;
+  margin: 0 0 30px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.78);
+}
+.cherche {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 16px;
+  background: #fff;
+  color: rgb(var(--vert-profond));
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.2);
+}
+.cherche input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: #29271f;
+  outline: none;
+}
+.cherche button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(var(--vert-profond));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: rgb(255 255 255 / 0.65);
+}
+.suggestions a {
+  padding: 5px 12px;
+  border: 1px solid rgb(233 207 149 / 0.35);
+  border-radius: 999px;
+  color: var(--or-clair);
+}
+.suggestions a:hover {
+  background: rgb(233 207 149 / 0.12);
+}
+
+/* La scène : arc de mihrab, basmala qui s'éclaire */
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 420px;
+  color: rgb(233 207 149 / 0.45);
+}
+@media (max-width: 959px) {
+  .scene {
+    height: 260px;
+  }
+}
+.arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.basmala {
+  position: relative;
+  margin: 30px 0 0;
+  padding: 0 40px;
+  font-family: Amiri, serif;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.6;
+  text-align: center;
+  color: rgb(243 230 196 / 0.28);
+}
+.basmala span {
+  transition:
+    color 0.5s,
+    text-shadow 0.5s;
+}
+.basmala .allume {
+  color: #f3e6c4;
+  text-shadow: 0 0 24px rgb(233 207 149 / 0.55);
+}
+.trait {
+  position: absolute;
+  top: 59%;
+  right: 19%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--or-clair);
+  box-shadow: 0 0 14px rgb(233 207 149 / 0.9);
+  transition: width 0.8s ease;
+}
+.sceneBas {
+  position: absolute;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.75);
+}
+.rondPetit {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--or-clair);
+  color: rgb(var(--vert-profond));
+}
+.onde {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+}
+.onde i {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--or-clair);
+  animation: onde 1s ease-in-out infinite;
+}
+.onde i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.onde i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.onde i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.onde i:nth-child(5) {
+  animation-delay: 0.6s;
+}
+@keyframes onde {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onde i {
+    animation: none;
+    height: 10px;
+  }
+}
+
+.filtres {
+  display: flex;
+  gap: 8px;
+}
+.filtres button {
+  padding: 6px 14px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 999px;
+  background: none;
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+.filtres button[aria-pressed="true"] {
+  border-color: rgb(var(--brand));
+  background: rgb(var(--brand));
+  color: rgb(var(--surface));
+}
+.reprendre {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+  border: 1px solid rgb(var(--line));
+  box-shadow: 0 16px 36px rgb(30 36 32 / 0.1);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgb(var(--surface));
+  font-size: 15px;
+}
+.reprendre small {
+  color: rgb(var(--muted));
+}
+.rond {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgb(var(--brand));
+  color: rgb(var(--canvas));
+}
+.aller {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(var(--brand));
+}
+.teteListe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgb(var(--line));
+}
+.teteListe h2 {
+  margin: 10px 0 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.liste a {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 4px;
+  border-bottom: 1px solid rgb(var(--line));
+}
+@media (min-width: 640px) {
+  .liste a {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+  }
+}
+.numero {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgb(var(--gold));
+}
+.liste a:hover b {
+  color: rgb(var(--brand));
+}
+.t {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 18px;
+}
+.t b {
+  font-size: 17px;
+  font-weight: 600;
+}
+.t .ar {
+  font-size: 26px;
+  color: rgb(var(--brand));
+}
+.t small {
+  width: 100%;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+.etat {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+  white-space: nowrap;
+}
+.ecoute {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgb(var(--brand) / 0.35);
+  border-radius: 999px;
+  font-size: 11px;
+  color: rgb(var(--brand));
+}
+.rien {
+  margin: 32px 0 0;
+  text-align: center;
+  color: rgb(var(--muted));
+}
+.rien a {
+  font-weight: 600;
+  color: rgb(var(--brand));
+}
+.compte {
+  margin: 28px 0 0;
+  font-size: 14px;
+  color: rgb(var(--muted));
+}
+
+/* Ce qui change ici */
+.difference {
+  border-bottom: 1px solid rgb(var(--line));
+  background: rgb(var(--surface));
+  padding: 48px 0 40px;
+}
+.trois {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+@media (min-width: 860px) {
+  .trois {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+}
+.point h3 {
+  margin: 18px 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgb(var(--brand));
+}
+.point p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgb(var(--muted));
+}
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 40px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid rgb(var(--line));
+}
+@media (min-width: 760px) {
+  .chiffres {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.chiffres div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.chiffres dd {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: rgb(var(--ink));
+}
+.chiffres dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+
+/* À écouter : des cartes, l'arabe en grand */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 26px 22px 20px;
+  border: 1px solid rgb(var(--line));
+  background: rgb(var(--surface));
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.carte::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgb(var(--gold) / 0.25);
+  pointer-events: none;
+}
+.carte:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--gold) / 0.6);
+  box-shadow: 0 14px 32px rgb(41 39 31 / 0.08);
+}
+.carteAr {
+  font-family: Amiri, serif;
+  font-size: 34px;
+  line-height: 1.5;
+  text-align: center;
+  color: rgb(var(--brand));
+}
+.carte b {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+.carte small {
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgb(var(--muted));
+}
+.carteBas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--brand));
+}
+.rondEcoute {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgb(var(--brand));
+  color: rgb(var(--surface));
+}
+
+.toutes {
+  margin: 28px 0 0;
+  text-align: center;
+}
+.toutes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgb(var(--brand));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--brand));
+}
+
+/* La Grande Mosquée, en filigrane dans le bandeau */
+.mosquee {
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.16;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+.hero > :not(.mosquee) {
+  position: relative;
+}
+
+/* Les voix : un médaillon par kourel, comme un mur de partenaires */
+.voix {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid rgb(var(--line));
+  text-align: center;
+}
+.voix h2 {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: rgb(var(--ink));
+}
+.voix ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 16px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.voix li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.medaillon {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: rgb(var(--brand));
+  box-shadow:
+    0 0 0 4px rgb(var(--canvas)),
+    0 0 0 5px rgb(var(--gold)),
+    0 10px 24px -12px rgb(var(--brand) / 0.6);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  letter-spacing: 0.04em;
+  color: rgb(var(--gold));
+}
+.nomKourel {
+  max-width: 220px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgb(var(--ink));
+}
+@media (min-width: 860px) {
+  .voix ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 32px;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 859px) {
+  .medaillon {
+    width: 80px;
+    height: 80px;
+    font-size: 26px;
+  }
+  .nomKourel {
+    font-size: 14px;
+  }
+}
+
+/* Le vers du jour, dans le bandeau */
+.versJour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: rgb(255 255 255 / 0.8);
+}
+.versJourTitre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+.versJourTitre::before,
+.versJourTitre::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.versCarte {
+  --papier: #fbf6e9;
+  --encre-mot: #2e2a22;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fbf6e9;
+  box-shadow:
+    0 0 0 1px rgb(233 207 149 / 0.5),
+    0 0 0 6px rgb(255 255 255 / 0.04),
+    0 30px 60px -20px rgb(0 0 0 / 0.55);
+}
+.versCarte > div::after {
+  display: none;
+}
+.versJourInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.versJourAr {
+  font-family: Amiri, serif;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #f3e6c4;
+}
+.versJourKourel {
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.6);
+}
+.versJourActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+.versJourEcouter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--or-clair);
+  color: rgb(var(--vert-profond));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.versJourEcouter:hover {
+  transform: translateY(-1px);
+}
+.versJourLien {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.85);
+  text-decoration: underline;
+  text-decoration-color: rgb(233 207 149 / 0.5);
+  text-underline-offset: 4px;
+}
+.versJourNote {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--or-clair);
+}
+.versJourDemain {
+  margin: 14px 0 0;
+  font-size: 11px;
+  font-style: italic;
+  color: rgb(255 255 255 / 0.45);
+}
+
+/* Le défilé de vrais vers */
+.defile {
+  width: 100vw;
+  margin: 28px 0 8px calc(50% - 50vw);
+  padding: 8px 0 12px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.defileRail {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: defiler linear infinite;
+}
+.defile:hover .defileRail {
+  animation-play-state: paused;
+}
+@keyframes defiler {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .defileRail {
+    animation: none;
+  }
+}
+.defileRail li {
+  width: 380px;
+}
+@media (max-width: 640px) {
+  .defileRail li {
+    width: 290px;
+  }
+}
+.defileCarte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.defileCarte > div:first-child {
+  margin-bottom: 12px;
+  box-shadow:
+    0 0 0 1px rgb(var(--line)),
+    0 14px 30px -18px rgb(30 36 32 / 0.35);
+  transition: box-shadow 0.2s;
+}
+.defileCarte:hover > div:first-child {
+  box-shadow:
+    0 0 0 1px rgb(var(--gold)),
+    0 14px 30px -18px rgb(30 36 32 / 0.45);
+}
+.defileAr {
+  font-family: Amiri, serif;
+  font-size: 20px;
+  line-height: 1.4;
+  color: rgb(var(--brand));
+}
+.defileTitre {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--ink));
+}
+.defileKourel {
+  font-size: 12px;
+  color: rgb(var(--muted));
+}
+
+.medaillonImg {
+  object-fit: cover;
+}
+
+.fondu {
+  position: absolute;
+  inset: 0;
+}

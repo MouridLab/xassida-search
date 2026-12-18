@@ -9,7 +9,7 @@ export function Logo() {
       <span className="relative grid size-9 place-items-center border border-gold font-arabic text-xl text-brand before:absolute before:inset-1 before:border before:border-gold/30">
         خ
       </span>
-      <span className="leading-none">
+      <span className="hidden leading-none sm:block">
         <strong className="block text-[17px] font-semibold tracking-[-.03em] text-ink">
           Xassida Search
         </strong>
