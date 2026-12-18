@@ -62,7 +62,11 @@ export function LigneDeVers({
   const haut = Math.min(...lignes.map((l) => l.haut)),
     bas = Math.max(...lignes.map((l) => l.bas));
   const L = largeur ? (largeur * 0.92 * page.width) / (d - g) : 0;
-  const hauteur = Math.max(52, ((bas - haut) / page.width) * L + 26);
+  // Une demi-ligne de marge en haut et en bas : les lignes voisines s'y effacent en fondu.
+  const hLigne = ((bas - haut) / page.width) * L;
+  const hauteur = Math.max(64, hLigne * 2.1 + 12);
+  const marge = ((hauteur - hLigne) / 2 / hauteur) * 100;
+  const masque = `linear-gradient(transparent ${marge * 0.75}%, #000 ${marge + 2}%, #000 ${100 - marge - 2}%, transparent ${100 - marge * 0.75}%)`;
 
   const peindre = useCallback(
     (maintenant: number) => {
@@ -112,26 +116,39 @@ export function LigneDeVers({
     >
       {image === null && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img hidden alt="" src={src} onLoad={() => setImage(true)} onError={() => setImage(false)} />
+        <img
+          hidden
+          alt=""
+          src={src}
+          onLoad={() => setImage(true)}
+          onError={() => setImage(false)}
+        />
       )}
       {L > 0 && (
-        <Feuille
-          ref={feuille}
-          page={page}
-          indexPage={0}
-          numeros={[null]}
-          image={image ? src : null}
+        <div
+          className={styles.fondu}
           style={{
-            position: "absolute",
-            width: L,
-            maxWidth: "none",
-            left: largeur * 0.04 - (g / page.width) * L,
-            top: hauteur / 2 - ((haut + bas) / 2 / page.width) * L,
-            boxShadow: "none",
-            borderRadius: 0,
-            background: "transparent",
+            maskImage: masque,
           }}
-        />
+        >
+          <Feuille
+            ref={feuille}
+            page={page}
+            indexPage={0}
+            numeros={[null]}
+            image={image ? src : null}
+            style={{
+              position: "absolute",
+              width: L,
+              maxWidth: "none",
+              left: largeur * 0.04 - (g / page.width) * L,
+              top: hauteur / 2 - ((haut + bas) / 2 / page.width) * L,
+              boxShadow: "none",
+              borderRadius: 0,
+              background: "transparent",
+            }}
+          />
+        </div>
       )}
     </div>
   );

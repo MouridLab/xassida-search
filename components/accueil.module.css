@@ -806,3 +806,8 @@
 .medaillonImg {
   object-fit: cover;
 }
+
+.fondu {
+  position: absolute;
+  inset: 0;
+}
